@@ -609,9 +609,12 @@ En assemblant seulement 2 modules, vous obtiendrez un clavier de 49 touches.</p>
                   function handleCaptchaResponse() {
                     var event = new Event('captchaChange');
                     document.getElementById('sib-captcha').dispatchEvent(event);
+
+                    window.grecaptcha = window.turnstile;
                   }
                 </script>
-                <div class="g-recaptcha sib-visible-recaptcha" id="sib-captcha" data-sitekey="6LcRmPYZAAAAAGhOfmcaOHs0y4YqYhQqbwmmejna" data-callback="handleCaptchaResponse" style="direction:ltr"></div>
+
+                <div class="cf-turnstile g-recaptcha" data-sitekey="0x4AAAAAAGqzHkbyjUte_QHg" id="sib-captcha" data-callback="handleCaptchaResponse" data-language="en"></div>
               </div>
               <div id="sib-field-43de0fa2b048b878ca3e9f2963118151-3-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
               </div>
@@ -712,9 +715,7 @@ En assemblant seulement 2 modules, vous obtiendrez un clavier de 49 touches.</p>
 
 
 
-<script src="https://www.google.com/recaptcha/api.js?hl=en"></script>
-
-
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 
 <!-- END - We recommend to place the above code in footer or bottom of your website html  -->
